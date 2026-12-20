@@ -73,7 +73,7 @@ A better adapter improves speed and reliability only. It does not unlock manufac
 ### Quick start from a git clone
 
 ```sh
-git clone <repository-url> openobd
+git clone https://github.com/ph4selabs/openobd.git openobd
 cd openobd
 ./start-openobd --browser
 ```
