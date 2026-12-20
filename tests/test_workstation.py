@@ -81,8 +81,8 @@ class WireTests(unittest.TestCase):
         self.assertFalse(found[f"{radio}/innova"]["connectable"])
 
     def test_multi_ecu_isotp_and_padded_single_frame(self):
-        engine = b"\x49\x02\x01" + b"5J6RW2H57HL123456"
-        transmission = b"\x49\x02\x01" + b"5J6RW2H51HL567890"
+        engine = b"\x49\x02\x01" + b"ZZ1RW2H57HL123456"
+        transmission = b"\x49\x02\x01" + b"ZZ1RW2H51HL567890"
         a, b = (frames(data, ecu).split(b"\r") for data, ecu in (
             (engine, "18DAF110"), (transmission, "18DAF11E")))
         raw = b"\r".join(frame for pair in zip(a,b) for frame in pair)
@@ -517,7 +517,7 @@ class ExerciseTests(unittest.TestCase):
             capture = Capture(store)
             try:
                 capture.session, capture.segment = store.start("serial", "fixture", "test", "ISO-TP fixture")
-                vin = b"\x49\x02\x01" + b"5J6RW2H57HL123456"
+                vin = b"\x49\x02\x01" + b"ZZ1RW2H57HL123456"
                 full = frames(vin, "7E8")
                 broken = b"\r".join(full.split(b"\r")[:2])
                 replies = iter([broken + b"\r>", full + b"\r>"])
@@ -525,7 +525,7 @@ class ExerciseTests(unittest.TestCase):
                     def read(self, mode, pid=None):
                         return Reply("0902", 1, 1, 1, next(replies))
                 items = capture.query(Adapter(), 9, 2)
-                self.assertEqual(items[0][-1], ["5J6RW2H57HL123456"])
+                self.assertEqual(items[0][-1], ["ZZ1RW2H57HL123456"])
                 statuses = [row["status"] for row in store.raw(capture.session, 0)]
                 self.assertEqual(statuses, ["incomplete", "ok"])
             finally:
