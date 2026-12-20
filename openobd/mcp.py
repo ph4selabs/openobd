@@ -26,8 +26,8 @@ from openobd.vehicles import applied_profile
 
 REFERENCE = Path(__file__).with_name("reference")
 REFERENCES = {
-    "coverage": "Protocol coverage and limitations",
-    "workflow": "Capture and component verification",
+    "coverage": "OBD-II Coverage",
+    "workflow": "Quick Start Guide",
 }
 
 
