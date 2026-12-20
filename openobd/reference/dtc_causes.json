@@ -1,0 +1,1426 @@
+{
+ "version": 1,
+ "note": "Causes are listed in the order each source lists or tests them. That is not a failure-rate ranking. Where no vehicle-specific entry exists the app shows the general list and says so.",
+ "sources": {
+  "j2012": {
+   "title": "SAE J2012 diagnostic trouble code definitions (code names)",
+   "publisher": "SAE International",
+   "kind": "standard",
+   "url": "https://www.sae.org/standards/content/j2012_201612/"
+  },
+  "obdcodes": {
+   "title": "OBD-II trouble code articles (causes and solutions per code)",
+   "publisher": "obd-codes.com",
+   "kind": "general repair reference (third-party)",
+   "url": "https://www.obd-codes.com/"
+  },
+  "motor-trims": {
+   "title": "Driveability Corner: Self-Diagnostic Information (2014) and Unmetered Air Leaks (2005): high fuel trim at idle that falls at about 2,500 rpm is the classic air-leak signature",
+   "publisher": "MOTOR Magazine",
+   "kind": "trade magazine",
+   "url": "https://www.motor.com/magazine-summary/driveability-corner-october-2005/"
+  }
+ },
+ "generic": {
+  "P0300": {
+   "causes": [
+    {
+     "text": "Worn or faulty spark plugs or plug wires",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil or coil pack",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Vacuum leak or unmetered air getting past the airflow sensor (a lean mixture makes the misfire jump between cylinders)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Stuck-open or leaking EGR valve or passages",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Burned exhaust valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty camshaft position sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing: a flashing light means the misfire can damage the catalytic converter.",
+    "Look at the wiring and connectors going to the spark plugs and coils.",
+    "Check how old the plugs and coils are; replace per the maintenance schedule if overdue.",
+    "Look for vacuum leaks and a dirty airflow sensor, because a lean condition often causes misfires that move between cylinders.",
+    "Ask a shop to read the per-cylinder misfire counts so you know which cylinders are involved."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0301": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0302": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0303": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0304": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0305": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0306": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0307": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0308": {
+   "causes": [
+    {
+     "text": "Faulty spark plug or plug wire on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty ignition coil on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel injector on that cylinder",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Running low on fuel",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor compression in that cylinder (burned exhaust valve or other internal damage)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty oxygen sensor(s)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty catalytic converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Defective engine computer (last)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Do not drive if the check-engine light is flashing.",
+    "The last digit is the cylinder number. Look at that cylinder's plug and coil first.",
+    "Swap that coil with a neighbouring cylinder's coil and see if the code follows the coil (a standard shop test).",
+    "If the misfire stays on the same cylinder after the swap, the injector or compression is next.",
+    "Check the fuel level and the fuel you last bought."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com lists these as possibilities without ranking them. The order here follows its list, not failure statistics."
+  },
+  "P0171": {
+   "causes": [
+    {
+     "text": "Dirty or faulty mass airflow (MAF) sensor (oiled air filters can contaminate it)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Vacuum leak downstream of the MAF sensor, including a cracked vacuum or PCV line",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty or stuck-open PCV valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed or faulty upstream oxygen / air-fuel sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Sticking, plugged or failed fuel injector",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Low fuel pressure, for example a plugged filter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Exhaust leak between the engine and the first oxygen sensor",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over every intake hose, the air box and PCV hose for cracks or a loose clamp.",
+    "Clean the MAF sensor with electronics or MAF cleaner. Let it dry before refitting.",
+    "Check for a dirty fuel filter and proper fuel pressure (this needs a gauge).",
+    "Compare the fuel trims at idle and at about 2,500 rpm: a big drop at 2,500 rpm points to a vacuum or unmetered-air leak (MOTOR). Trims that stay high point to the fuel side or the sensor."
+   ],
+   "sources": [
+    "obdcodes",
+    "motor-trims",
+    "j2012"
+   ],
+   "note": "obd-codes.com suggests cleaning the MAF sensor and finding vacuum leaks first; a smoke test is the shop method."
+  },
+  "P0172": {
+   "causes": [
+    {
+     "text": "Dirty or faulty MAF sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Vacuum leak",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Fuel pressure or delivery problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Dirty or leaking fuel injectors",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Exhaust leak ahead of the first oxygen sensor (unlikely, but possible)",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Inspect vacuum and PCV hoses.",
+    "Clean the MAF sensor.",
+    "Look at fuel lines for cracks, leaks or pinches.",
+    "Check fuel pressure at the rail (gauge needed). Check the injectors."
+   ],
+   "sources": [
+    "obdcodes",
+    "motor-trims",
+    "j2012"
+   ]
+  },
+  "P0087": {
+   "causes": [
+    {
+     "text": "Weak fuel pump, clogged filter or screen, or a restricted fuel supply line",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel pump driver module",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel pressure sensor",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check fuel pressure with a gauge, also under load (in gear or during acceleration).",
+    "If low, inspect the fuel lines back to the tank for a bent or restricted line.",
+    "A filter or in-tank screen that has never been changed can be clogged."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "This is a generic list. Direct-injection engines add a high-pressure pump and rail sensor that this generic source does not cover."
+  },
+  "P0088": {
+   "causes": [
+    {
+     "text": "Defective fuel pressure regulator",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty fuel rail pressure sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Shorted or open wiring or connectors at the rail pressure sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault or software error",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check for a service bulletin for your vehicle first.",
+    "Look over the wiring and connectors at the rail pressure sensor. Pests like the warm top of the engine.",
+    "Fuel under high pressure is dangerous. Leave pressure tests to a shop with the right gauge."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0191": {
+   "causes": [
+    {
+     "text": "High fuel pressure",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Low fuel pressure",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged fuel rail pressure sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Excessive resistance in the sensor circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Vacuum leaks",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Low or no fuel",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the fuel level first.",
+    "Look over the sensor wiring and connector.",
+    "A shop needs to compare the sensor reading with a mechanical gauge."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com gives only a short list for this code; nothing vehicle-specific is available here."
+  },
+  "P0192": {
+   "causes": [
+    {
+     "text": "Sensor signal wire shorted to ground or the sensor return",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged fuel rail pressure sensor",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over the sensor connector and wiring for damage or corrosion.",
+    "A shop can measure sensor voltage against the manual."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Short source list; nothing vehicle-specific is available here."
+  },
+  "P0193": {
+   "causes": [
+    {
+     "text": "Sensor signal wire shorted to power",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open sensor signal circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged fuel rail pressure sensor",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over the sensor connector and wiring for damage or corrosion.",
+    "A shop can measure sensor voltage against the manual."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Short source list; nothing vehicle-specific is available here."
+  },
+  "P0011": {
+   "causes": [
+    {
+     "text": "Incorrect camshaft timing",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Wiring problem in the timing-control solenoid circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Continuous oil flow to the cam phaser",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Timing-control solenoid stuck open",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the engine oil level and condition first; the cam phaser is oil-pressure operated.",
+    "Look over the solenoid connector and wiring.",
+    "A shop can check cam timing and the solenoid."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Generic list. 'Bank 1' on a four-cylinder is the only bank."
+  },
+  "P0014": {
+   "causes": [
+    {
+     "text": "Incorrect camshaft timing",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Wiring problem in the timing-control solenoid circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Continuous oil flow to the cam phaser",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Timing-control solenoid stuck open",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the engine oil level and condition first; the cam phaser is oil-pressure operated.",
+    "Look over the solenoid connector and wiring.",
+    "A shop can check cam timing and the solenoid."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Generic list. 'Bank 1' on a four-cylinder is the only bank."
+  },
+  "P0016": {
+   "causes": [
+    {
+     "text": "Stretched timing chain or a belt that skipped a tooth",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Misaligned timing belt or chain",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Slipped or broken crank or cam tone ring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Bad crank sensor or cam sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged crank or cam sensor wiring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged timing chain tensioner",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the oil level and condition.",
+    "Look over the crank and cam sensor connectors and wiring.",
+    "Cam-to-crank timing needs a shop to check."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0017": {
+   "causes": [
+    {
+     "text": "Stretched timing chain or a belt that skipped a tooth",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Misaligned timing belt or chain",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Slipped or broken crank or cam tone ring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Bad crank sensor or cam sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged crank or cam sensor wiring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged timing chain tensioner",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the oil level and condition.",
+    "Look over the crank and cam sensor connectors and wiring.",
+    "Cam-to-crank timing needs a shop to check."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0420": {
+   "causes": [
+    {
+     "text": "Failed or under-performing catalytic converter (likely)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged or failed oxygen sensor, mainly the one after the converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged wiring to the downstream sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Exhaust leak near the manifold, converter or pipe",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine misfire, leaking injector or high fuel pressure damaging the converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Oil contamination",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Coolant temperature sensor not working properly",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look for any other codes first, especially misfire or fuel codes; fix those before judging the converter.",
+    "Listen and look for an exhaust leak.",
+    "Check the downstream oxygen sensor wiring.",
+    "A shop compares the sensor readings before and after the converter."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com: converters do not normally wear out; a failed one usually has another underlying cause."
+  },
+  "P0430": {
+   "causes": [
+    {
+     "text": "Failed or under-performing catalytic converter (likely)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged or failed oxygen sensor, mainly the one after the converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged wiring to the downstream sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Exhaust leak near the manifold, converter or pipe",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine misfire, leaking injector or high fuel pressure damaging the converter",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Oil contamination",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Coolant temperature sensor not working properly",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look for any other codes first, especially misfire or fuel codes; fix those before judging the converter.",
+    "Listen and look for an exhaust leak.",
+    "Check the downstream oxygen sensor wiring.",
+    "A shop compares the sensor readings before and after the converter."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com: converters do not normally wear out; a failed one usually has another underlying cause."
+  },
+  "P0442": {
+   "causes": [
+    {
+     "text": "Loose, wrong or poorly sealed fuel cap",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Small leak in a vapor hose or tube",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty vent valve or its o-ring seal",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty purge valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Leaking charcoal canister or leak-detection pump",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Tighten the fuel cap until it clicks, or check its seal.",
+    "Look at the EVAP hoses near the tank and canister.",
+    "A shop can run a smoke test to find a small leak."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0456": {
+   "causes": [
+    {
+     "text": "Loose, wrong or poorly sealed fuel cap",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Small leak in a vapor hose or tube",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty vent valve or its o-ring seal",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty purge valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Leaking charcoal canister or leak-detection pump",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Tighten the fuel cap until it clicks, or check its seal.",
+    "Look at the EVAP hoses near the tank and canister.",
+    "A shop can run a smoke test to find a small leak."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0455": {
+   "causes": [
+    {
+     "text": "Loose, wrong or poorly sealed fuel cap",
+     "src": "obdcodes"
+    },
+    {
+     "text": "A larger leak or damaged part in the EVAP system",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the fuel cap first.",
+    "Look for a disconnected or damaged EVAP hose.",
+    "A shop can run a smoke test."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0506": {
+   "causes": [
+    {
+     "text": "Vacuum leak",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Air restriction in the intake or exhaust path",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty PCV valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Dirty or failed throttle body",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Internal engine problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look for vacuum leaks and a loose air-intake hose.",
+    "Check the throttle body for carbon buildup.",
+    "Check the PCV valve and hose."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "For P0507 (idle too high) the source adds air leaking in after the throttle, a leaking EGR valve or failed EVAP system."
+  },
+  "P0507": {
+   "causes": [
+    {
+     "text": "Vacuum leak",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Air restriction in the intake or exhaust path",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty PCV valve",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Dirty or failed throttle body",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Internal engine problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look for vacuum leaks and a loose air-intake hose.",
+    "Check the throttle body for carbon buildup.",
+    "Check the PCV valve and hose."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "For P0507 (idle too high) the source adds air leaking in after the throttle, a leaking EGR valve or failed EVAP system."
+  },
+  "P2195": {
+   "causes": [
+    {
+     "text": "Air-fuel or oxygen sensor, or its heater, malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open or short in the sensor circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Intake air or vacuum leaks",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Fuel pressure too low, fuel leak or injector problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "PCV system leak",
+     "src": "obdcodes"
+    },
+    {
+     "text": "MAF sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Coolant temperature sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "P2195 and P2197 mean the sensor reads lean (bank 1 and bank 2). Check for vacuum or intake leaks first.",
+    "Look over the sensor wiring.",
+    "Compare with the fuel trims: if they are high positive, the engine really is lean."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com says this code can be caused by an actual lean condition or by the sensor itself."
+  },
+  "P2197": {
+   "causes": [
+    {
+     "text": "Air-fuel or oxygen sensor, or its heater, malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open or short in the sensor circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Intake air or vacuum leaks",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Fuel pressure too low, fuel leak or injector problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "PCV system leak",
+     "src": "obdcodes"
+    },
+    {
+     "text": "MAF sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Coolant temperature sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "P2195 and P2197 mean the sensor reads lean (bank 1 and bank 2). Check for vacuum or intake leaks first.",
+    "Look over the sensor wiring.",
+    "Compare with the fuel trims: if they are high positive, the engine really is lean."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "obd-codes.com says this code can be caused by an actual lean condition or by the sensor itself."
+  },
+  "P2196": {
+   "causes": [
+    {
+     "text": "Air-fuel or oxygen sensor, or its heater, malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open or short in the sensor circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Fuel pressure too high or injector problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Air intake restriction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Fuel pressure regulator or sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "PCV system fault",
+     "src": "obdcodes"
+    },
+    {
+     "text": "MAF sensor malfunction",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Modified exhaust",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Engine computer fault",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the air filter and intake for a restriction.",
+    "Look over the sensor wiring.",
+    "Compare with the fuel trims: if they are negative, the engine really is rich."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Short source list; nothing vehicle-specific is available here."
+  },
+  "P0101": {
+   "causes": [
+    {
+     "text": "Dirty or contaminated MAF sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed MAF sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Intake air leaks",
+     "src": "obdcodes"
+    },
+    {
+     "text": "MAF harness or connector problem",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Clogged catalytic converter on some models",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over the intake tube for cracks, then clean the MAF sensor.",
+    "Check the MAF connector."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Other codes (misfire, oxygen sensor) often appear with P0101."
+  },
+  "P0128": {
+   "causes": [
+    {
+     "text": "Low coolant level",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Leaking or stuck-open thermostat (likely)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Cooling fan running too much",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty coolant temperature sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Faulty intake air temperature sensor",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check the coolant level when cold.",
+    "Watch whether the coolant temperature reaches its normal operating range after a warm-up drive; a thermostat stuck open stays low."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0113": {
+   "causes": [
+    {
+     "text": "Failed intake air temperature sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Poor connection at the sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open in the sensor ground or signal wire",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Short to voltage in the signal or reference wire",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Harness routed close to high-voltage wiring",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over the sensor connector and wiring."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0133": {
+   "causes": [
+    {
+     "text": "Faulty oxygen sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Broken or frayed sensor wiring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Exhaust leak",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over the sensor wiring.",
+    "Listen for an exhaust leak near the sensor."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0335": {
+   "causes": [
+    {
+     "text": "Damaged crank sensor connector",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Damaged reluctor ring",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Sensor output open or shorted",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed crank sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Broken timing belt",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed engine computer",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Check that the engine shows an RPM reading while cranking.",
+    "Look over the sensor connector for damage."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0340": {
+   "causes": [
+    {
+     "text": "Wire or connector in the circuit grounded, shorted or broken",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed camshaft position sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Open circuit",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed crankshaft position sensor",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Failed engine computer",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look over all wiring and connectors in the circuit.",
+    "A shop can check sensor voltage and continuity."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ]
+  },
+  "P0234": {
+   "causes": [
+    {
+     "text": "Wastegate stuck closed (most probable if no other related codes)",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Bent wastegate actuator rod",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Hose off the wastegate or boost controller",
+     "src": "obdcodes"
+    },
+    {
+     "text": "Clogged supply hose to the boost controller or wastegate",
+     "src": "obdcodes"
+    }
+   ],
+   "check": [
+    "Look at the wastegate actuator hose and rod."
+   ],
+   "sources": [
+    "obdcodes",
+    "j2012"
+   ],
+   "note": "Written for turbocharged engines in general."
+  }
+ },
+ "vehicles": {}
+}

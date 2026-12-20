@@ -1,0 +1,16 @@
+{
+  "name": "openobd",
+  "version": "0.1.11",
+  "private": false,
+  "description": "Read-only ELM327 OBD-II evidence workstation (local web UI + Claude Code reader).",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/vendor-assets.mjs",
+    "test": "python3 -m unittest discover -s tests -v",
+    "package": "sh tools/package-linux.sh"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0"
+  }
+}

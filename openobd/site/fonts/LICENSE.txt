@@ -1,0 +1,5 @@
+Self-hosted font subsets (Latin), served locally; no CDN is used.
+- Inter — SIL Open Font License 1.1 (rsms/inter)
+- JetBrains Mono — SIL Open Font License 1.1 (JetBrains/JetBrainsMono)
+- Space Grotesk — SIL Open Font License 1.1 (floriankarsten/space-grotesk)
+Full license text: https://openfontlicense.org

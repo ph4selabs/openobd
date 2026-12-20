@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="openobd-key" content="__OPERATOR_KEY__">
+  <meta name="color-scheme" content="dark">
+  <title>OpenOBD</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script src="/theme-boot.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <script src="/vendor/xterm.js" defer></script>
+  <script src="/vendor/addon-fit.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/terminal.js" defer></script>
+</head>
+<body>
+  <div id="key-banner" class="banner error" role="alert" hidden>
+    <span>This window lost its connection key (the recorder restarted).</span>
+    <button class="button small" type="button" id="reload-page">Reload window</button>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg></span>
+      <span class="brand-text"><span class="brand-name">OpenOBD</span><span class="brand-sub">OBD-II diagnostics</span></span>
+      <span class="version" id="app-version"></span>
+    </div>
+    <span class="divider-v" aria-hidden="true"></span>
+    <button class="vehicle-pill" type="button" id="vehicle-pill" title="Vehicle identity, profile and symptoms">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17l1.5-6h9L18 17M7.5 11L9 7h6l1.5 4"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>
+      <span class="pill-text"><span class="pill-title" id="profile-label">Automatic · standard OBD-II</span><span class="pill-sub" id="identity-caption"></span></span>
+      <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="status-strip">
+      <span class="link-state" id="capture-status" data-phase="idle"><span class="status-dot"></span><span id="capture-status-text">Disconnected</span></span>
+      <span class="mode-label" id="mode-label">READ ONLY</span>
+      <div class="stat-mini" id="strip-adapter-wrap"><span class="k">Adapter</span><span class="v" id="strip-adapter">—</span></div>
+      <div class="stat-mini"><span class="k">Protocol</span><span class="v" id="strip-protocol">—</span></div>
+      <div class="stat-mini"><span class="k">Rate</span><span class="v" id="strip-rate">—</span></div>
+      <div class="stat-mini"><span class="k">Latency</span><span class="v" id="strip-latency">—</span></div>
+      <div class="stat-mini"><span class="k" title="Control module voltage, Mode 01 PID 42">Module volts</span><span class="v" id="strip-volts">—</span></div>
+      <div class="stat-mini"><span class="k">ECUs</span><span class="v" id="strip-ecus">—</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="rec-toggle" id="open-connect" type="button" title="Set up a read-only capture session"><span class="rec-dot"></span>Not recording</button>
+      <button class="rec-toggle live" id="stop-capture" type="button" hidden title="Stop capture and save"><span class="rec-dot"></span>Recording · stop</button>
+      <button class="ghost-btn" id="toggle-assistant" type="button" aria-controls="assistant" aria-expanded="false">Claude</button>
+      <label class="text-size" title="Text size"><span aria-hidden="true">Aa</span><select id="text-size" aria-label="Text size"><option value="0.75">Extra small</option><option value="0.85">Small</option><option value="1" selected>Normal</option><option value="1.15">Large</option><option value="1.35">Extra large</option></select></label>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Switch to light theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="sr-only" id="theme-label">Light theme</span></button>
+    </div>
+  </header>
+  <p class="state-message" id="state-message" role="status">Choose a connection to begin.</p>
+  <div class="shell">
+  <aside class="sidebar" aria-label="Diagnostic views">
+    <nav class="side-nav">
+      <button class="nav-item" data-tab="live" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/></svg><span>Dashboard</span></button>
+      <button class="nav-item" data-tab="trends"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/></svg><span>Fuel trends</span></button>
+      <button class="nav-item" data-tab="faults"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg><span>Codes</span><span class="nav-badge" id="codes-badge" hidden></span></button>
+      <button class="nav-item" data-tab="sessions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4"/></svg><span>Recordings</span></button>
+      <button class="nav-item" data-tab="raw"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Raw data</span></button>
+      <button class="nav-item" data-tab="tests"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>Tests</span></button>
+      <button class="nav-item" data-tab="references"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg><span>Reference</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="nav-item" data-tab="vehicle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17l1.5-6h9L18 17M7.5 11L9 7h6l1.5 4"/></svg><span>Vehicle &amp; profiles</span></button>
+      <button class="nav-item" type="button" id="adapter-setup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4"/></svg><span>Adapter setup</span></button>
+    </div>
+  </aside>
+  <div class="workspace no-assistant" id="workspace">
+    <main id="main" tabindex="-1">
+      <div class="content">
+        <div class="notice" id="mode-notice" hidden></div>
+        <div class="notice warning" id="profile-warning" hidden>
+          <div id="profile-warning-text"></div>
+          <div class="inline-form">
+            <label>Switch this session's profile<select id="profile-switch"></select></label>
+            <button class="button small" type="button" id="apply-profile">Apply</button>
+          </div>
+        </div>
+
+        <section id="view-live" class="view">
+          <div class="page-head" id="live-tools" hidden>
+            <div><h1 id="live-title">Dashboard</h1><p class="subtitle" id="live-caption">Read-only acquisition · Engine ECU discovery</p></div>
+            <div class="actions">
+              <button class="button" id="review-live" type="button" hidden>Full review with Claude</button>
+              <button class="button" id="open-note" type="button" disabled>Mark event</button>
+              <button class="button" id="open-segment" type="button" disabled>New ignition segment</button>
+            </div>
+          </div>
+          <section id="connection-overview" class="overview" aria-labelledby="overview-title">
+            <div class="overview-head">
+              <div>
+                <h1 id="overview-title">Capture vehicle data automatically</h1>
+                <p class="fine">Read-only ELM327 capture. Parked, plug in with ignition off, then switch to ON without starting.</p>
+              </div>
+            </div>
+            <div>
+              <p id="overview-message" role="status">Connect an ELM327 to collect codes, freeze frame and live readings automatically. With the car parked, plug in with the ignition off, then switch to ON without starting.</p>
+              <div class="actions">
+                <button class="button primary" id="overview-connect" type="button">Find Bluetooth ELM327</button>
+                <button class="button" id="overview-usb" type="button">Use USB ELM327</button>
+                <button class="button" id="fix-connection" type="button">Fix connection with Claude</button>
+                <button class="button quiet" id="overview-recordings" type="button">View recordings</button>
+                <button class="button quiet" id="review-overview" type="button" hidden>Full review with Claude</button>
+              </div>
+            </div>
+            <ol class="steps" id="overview-steps">
+              <li>Park, set the parking brake, ignition off.</li>
+              <li>Plug the ELM327 into the OBD-II port under the dash.</li>
+              <li>Ignition ON (engine off), then <b>Find Bluetooth ELM327</b>.</li>
+              <li>The app reads codes, freeze frame and VIN first, then live data.</li>
+            </ol>
+            <div class="notice" id="fix-connection-offer" hidden>
+              <p id="fix-connection-offer-text">The adapter did not return data.</p>
+              <div class="actions"><button class="button primary" type="button" id="fix-connection-accept">Fix connection with Claude</button></div>
+            </div>
+            <section class="card" id="connection-fix-panel" hidden aria-labelledby="connection-fix-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="connection-fix-title">Connection repair</h2>
+                  <p class="fine" id="connection-fix-status">Opens the existing Claude CLI so you can type while it works. Claude can only use a fixed list of connection repairs.</p>
+                </div>
+                <div class="actions">
+                  <button class="button" type="button" id="fix-connection-run">Fix connection with Claude</button>
+                  <button class="button danger" type="button" id="fix-connection-stop" hidden>Stop</button>
+                </div>
+              </div>
+              <p class="notice warning" id="connection-fix-claude-msg" hidden></p>
+              <ol class="fix-log" id="connection-fix-log"></ol>
+              <div class="insight" id="connection-fix-summary" hidden></div>
+            </section>
+          </section>
+
+          <div id="live-data" hidden>
+            <div class="kpi-row" id="kpis" aria-label="Key readings"></div>
+            <p class="fine kpi-missing" id="kpis-missing"></p>
+            <div class="card-row dash-row">
+              <section class="card grow chart-panel" aria-labelledby="trend-title">
+                <div class="block-head">
+                  <div>
+                    <h2 id="trend-title">Signal trends</h2>
+                    <p class="fine">Selected live channels over the chosen window.</p>
+                  </div>
+                  <div class="actions">
+                    <label class="sr-only" for="preset">Signal selection</label><select id="preset"></select>
+                    <label class="sr-only" for="window">Time window</label>
+                    <select id="window"><option value="30">30 s</option><option value="120" selected>2 min</option><option value="600">10 min</option><option value="3600">1 h</option></select>
+                  </div>
+                </div>
+                <div id="chart-position" class="chart-position" hidden>
+                  <label for="chart-scrubber">Window end <span id="chart-offset" class="muted"></span></label>
+                  <input id="chart-scrubber" type="range" min="0" max="0" step="1" value="0">
+                  <button type="button" class="button small quiet" id="chart-follow">Follow latest</button>
+                </div>
+                <div id="chart"></div>
+              </section>
+              <section aria-labelledby="trim-title" class="card side trim-panel">
+                <div class="block-head">
+                  <div>
+                    <h2 id="trim-title">Fuel correction</h2>
+                    <p class="fine">Short-term and long-term trims. The band is typical closed-loop variation, not a manufacturer limit.</p>
+                  </div>
+                  <span class="tag" id="fuel-mode">Fuel system unavailable</span>
+                </div>
+                <div class="trim-list" id="gauges"></div>
+                <p class="fine footnote" id="trim-context"></p>
+              </section>
+            </div>
+            <section class="card" aria-labelledby="channels-title">
+              <div class="block-head">
+                <div>
+                  <h2 id="channels-title">Readings &amp; coverage</h2>
+                  <p class="fine">Every live channel in this session, plus catalog coverage.</p>
+                </div>
+                <div class="actions">
+                  <label class="sr-only" for="signal-group">Signal group</label>
+                  <select id="signal-group"><option>All groups</option><option>Engine</option><option>Fuel</option><option>Air</option><option>Timing</option><option>Cylinders</option></select>
+                  <label class="sr-only" for="signal-search">Find a channel</label>
+                  <input type="search" id="signal-search" placeholder="Find a channel">
+                  <label class="check-label"><input type="checkbox" id="signal-catalog"> All catalog channels</label>
+                </div>
+              </div>
+              <div class="table-wrap" id="signals"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-trends" class="view" hidden>
+          <div class="page-head">
+            <div><h1>Fuel trends</h1><p class="subtitle" id="trends-caption">Select a recording with fuel-trim samples.</p></div>
+            <div class="actions">
+              <div class="segmented" role="group" aria-label="Range" id="trend-range">
+                <button type="button" data-range="live">Live</button>
+                <button type="button" data-range="drive" aria-pressed="true">Drive</button>
+                <button type="button" data-range="7d">7 days</button>
+                <button type="button" data-range="30d">30 days</button>
+              </div>
+              <button class="ghost-btn" type="button" id="trend-compare">Compare drive…</button>
+              <button class="ghost-btn" type="button" id="trend-export">Export CSV</button>
+              <button class="ghost-btn accent" type="button" id="trend-review">Full review with Claude</button>
+            </div>
+          </div>
+          <div class="kpi-row" id="trend-kpis"></div>
+          <section class="card" aria-labelledby="fuel-graph-title">
+            <div class="card-head"><h2 id="fuel-graph-title">All fuel channels · one graph</h2><span class="hint">Click a channel to show or hide it · hover for values</span></div>
+            <div class="chips" id="trend-chips"></div>
+            <div class="fuel-chart" id="fuel-chart"></div>
+            <p class="fine" id="trend-note"></p>
+          </section>
+          <div class="card-row">
+            <section class="card grow" aria-labelledby="trim-map-title">
+              <div class="card-head"><h2 id="trim-map-title">Trim map · total trim by RPM × load</h2>
+                <div class="segmented small" role="group" aria-label="Bank" id="trim-bank">
+                  <button type="button" data-bank="b1" aria-pressed="true">Bank 1</button>
+                  <button type="button" data-bank="b2">Bank 2</button>
+                </div>
+              </div>
+              <div id="trim-map"></div>
+            </section>
+            <section class="card side" aria-labelledby="channel-stats-title">
+              <div class="card-head"><h2 id="channel-stats-title">Channel stats</h2><span class="hint" id="stats-hint"></span></div>
+              <div class="table-wrap" id="trend-stats"></div>
+              <div class="insight" id="trend-insight"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-vehicle" class="view" hidden>
+          <div class="page-head"><div><h1>Vehicles</h1>
+            <p class="subtitle">What the car itself says it is, which profile the app is using, and what you reported is wrong with it.</p></div>
+            <div class="actions">
+              <button type="button" class="ghost-btn" id="lookup-vin" disabled>Identify model from VIN</button>
+              <button type="button" class="ghost-btn" id="vehicle-reference" hidden>Vehicle reference</button>
+            </div></div>
+          <div class="kpi-row" id="vehicle-kpis"></div>
+          <section class="card" id="vehicle-panel" aria-label="Vehicle identification and capability">
+              <div class="card-head">
+                <div><h2>Identity &amp; capability · <span id="vehicle-result"></span></h2><p class="fine" id="vehicle-source"></p></div>
+              </div>
+              <div id="vehicle-support" hidden>
+                <h3 class="subhead">Advertised live PIDs by responder</h3>
+                <div id="vehicle-responders" class="table-wrap"></div>
+              </div>
+            </section>
+          <section class="card" id="complaint-panel" aria-labelledby="complaint-title">
+            <div class="card-head">
+              <div><h2 id="complaint-title">Symptoms / complaint</h2>
+                <p class="fine">What the driver reports for this vehicle. The Claude review relates every finding to it, but only when the VIN the car reports matches this profile.</p></div>
+              <div class="actions">
+                <label class="sr-only" for="complaint-profile">Vehicle profile</label><select id="complaint-profile"></select>
+                <button class="button small" type="button" id="complaint-save">Save</button>
+              </div>
+            </div>
+            <label class="sr-only" for="complaint-text">Symptoms</label>
+            <textarea id="complaint-text" rows="3" maxlength="4000" placeholder="e.g. Rough idle when warm, flashing check-engine light under load, loss of power"></textarea>
+            <p class="fine" id="complaint-status"></p>
+          </section>
+        </section>
+
+        <section id="view-faults" class="view" hidden>
+          <div class="page-head">
+            <div><h1>Codes</h1><p class="subtitle" id="scan-time">Trouble codes, what they mean, what usually causes them and what to check first.</p></div>
+            <div class="actions">
+              <label class="select-inline">Snapshot <select id="scan-select"></select></label>
+              <button type="button" class="ghost-btn accent" id="take-scan" disabled>Capture diagnostic snapshot</button>
+            </div>
+          </div>
+          <div id="faults-data"></div>
+        </section>
+
+        <section id="view-raw" class="view" hidden>
+          <div class="page-head"><div><h1>Raw data</h1>
+            <p class="subtitle">Every request to the car and every reply, exactly as recorded, with a plain-English line for each. Pick one to see it byte by byte.</p></div>
+            <div class="actions"><div class="segmented" role="group" aria-label="Order"><button type="button" id="refresh-raw" aria-pressed="true">Latest</button><button type="button" id="oldest-raw" aria-pressed="false">From start</button></div><button class="ghost-btn" id="next-raw" disabled>Next page</button></div>
+          </div>
+          <div class="kpi-row" id="raw-kpis"></div>
+          <div class="raw-layout">
+            <section class="card"><div class="card-head"><h2>Exchanges</h2><span class="hint" id="raw-mode"></span></div><div class="table-wrap" id="raw-list"></div></section>
+            <section class="card" id="frame-panel"><div class="card-head"><div><h2>Selected exchange</h2><p class="fine">Byte-by-byte meaning of the selected request and reply.</p></div>
+              <form id="frame-form" class="actions">
+                <label class="sr-only" for="frame-number">Exchange ID</label>
+                <input type="number" id="frame-number" min="1" step="1" placeholder="Exchange ID" required>
+                <button type="submit" class="button small">Inspect</button>
+              </form></div>
+              <p class="muted" id="frame-label"></p>
+              <div id="frame-explain"></div>
+              <h3 class="subhead">Exact adapter text and decode</h3>
+              <pre class="raw-output" id="frame-data">Select an exchange to inspect its adapter text and decoded data.</pre>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-tests" class="view" hidden>
+          <div class="page-head"><div><h1>Tests</h1>
+            <p class="subtitle">Guided, read-only exercises. They only ask the car to report standard readings; nothing is actuated, cleared or written. You do any physical step yourself.</p></div></div>
+          <div class="kpi-row" id="test-kpis"></div>
+          <section class="card">
+            <div class="card-head"><h2>Guided exercises</h2><span class="tag" id="exercise-state">Needs live data</span></div>
+            <div class="exercise-active" id="exercise-active" hidden>
+              <div><strong id="exercise-title"></strong> <span class="muted" id="exercise-progress"></span></div>
+              <p id="exercise-prompt"></p>
+              <button class="button danger small" type="button" id="exercise-stop">Stop exercise</button>
+            </div>
+            <label class="check-label confirm" id="exercise-confirm-field"><input type="checkbox" id="exercise-confirm"> Vehicle is parked, transmission in Park, parking brake on, area ventilated</label>
+            <div class="table-wrap" id="exercise-list"></div>
+          </section>
+          <section class="card" id="rich-card">
+            <div class="card-head"><h2>Rich running / negative fuel trim: guided tests</h2><span class="tag" id="rich-state">Needs live data</span></div>
+            <p class="fine" id="rich-intro">Eight guided, read-only steps that separate the causes of a rich mixture: baseline by load, crankcase vapor, purge valve, rail-pressure decay, cold start, misfire counts, an oil check and MAP steadiness. Each step tells you what to do in plain English, records before, during and after, and cites the raw values behind its verdict.</p>
+            <div class="rich-warning" id="rich-warning" role="note"></div>
+            <div id="rich-picker"></div>
+            <div class="rich-active" id="rich-active" hidden></div>
+            <div class="rich-map" id="rich-map" hidden></div>
+          </section>
+          <section class="card" id="rich-summary-card">
+            <div class="card-head"><h2>Rich-trim results and ranked causes</h2><span class="tag" id="rich-result-tag">No results yet</span></div>
+            <div id="rich-summary"><p class="muted empty">Run a step above. Results from every step in this recording are combined here.</p></div>
+          </section>
+          <div class="card-row">
+          <section class="card grow"><div class="card-head"><h2>Results in this recording</h2></div><div id="exercise-results"></div></section>
+          <section class="card side">
+            <div class="card-head"><h2>Fuel pressure sources</h2></div>
+            <div class="table-wrap" id="fuel-pressure-sources"></div>
+          </section>
+          </div>
+          <details class="card fold">
+            <summary><span class="fold-title">Record a measurement from another instrument</span><span class="hint">Gauge, multimeter or another scan tool</span></summary>
+            <form class="form-grid" id="external-form">
+              <label>Test<input name="name" placeholder="e.g. Relative compression" maxlength="100" required></label>
+              <label>Tool and version<input name="tool" placeholder="e.g. compression gauge, multimeter" maxlength="100" required></label>
+              <label class="full">Procedure or reference<input name="reference" maxlength="300" placeholder="OEM service procedure or inspection reference" required></label>
+              <label class="full">Conditions and prerequisites<textarea name="conditions" maxlength="600" rows="2" required></textarea></label>
+              <label class="full">Measured results, units and observations<textarea name="result" maxlength="2500" rows="3" required></textarea></label>
+              <div class="full"><button class="button primary" type="submit" id="external-save" disabled>Save evidence to this recording</button></div>
+            </form>
+          </details>
+          <section class="card"><div class="card-head"><h2>Test events in this recording</h2></div><div class="table-wrap" id="test-results"></div></section>
+        </section>
+
+        <section id="view-sessions" class="view" hidden>
+          <div class="page-head"><div><h1>Recordings</h1>
+            <p class="subtitle">Each recording is one time this app connected to your car and saved everything it read. Open one to look at it on every other page.</p></div>
+            <div class="actions">
+              <button class="ghost-btn" id="follow-live" type="button">Follow active recording</button>
+              <button class="ghost-btn accent" id="review-recording" type="button" hidden>Full review with Claude</button>
+              <a class="ghost-btn" id="export-session" hidden download>Export all data (NDJSON)</a>
+            </div>
+          </div>
+          <div class="kpi-row" id="session-kpis"></div>
+          <section class="card"><div class="card-head"><h2>All recordings</h2><span class="hint">Click a name to open it</span></div><div id="session-list" class="table-wrap"></div></section>
+          <section class="card" aria-labelledby="timeline-title"><div class="card-head"><h2 id="timeline-title">Timeline &amp; notes</h2><span class="hint" id="timeline-session"></span></div><div id="timeline" class="table-wrap"></div></section>
+          <details class="card fold" aria-labelledby="compare-title">
+            <summary><span class="fold-title" id="compare-title">Compare two recordings or ignition segments</span><span class="hint">Lines up two moments of the same reading</span></summary>
+            <div class="actions fold-actions"><button class="button small" id="compare-button">Compare</button></div>
+            <div class="form-grid compare-form">
+              <label>A session<select id="compare-session-a"></select></label><label>A segment<select id="compare-segment-a"></select></label>
+              <label>B session<select id="compare-session-b"></select></label><label>B segment<select id="compare-segment-b"></select></label>
+              <label>Signal<select id="compare-key"></select></label><label>Seconds from start<input id="compare-seconds" type="number" min="5" max="3600" step="1" value="120"></label>
+            </div>
+            <div id="comparison" class="empty muted">Select two captured segments to compare.</div>
+          </details>
+        </section>
+
+        <section id="view-references" class="view" hidden>
+          <div class="page-head"><div><h1>Reference</h1><p class="subtitle">Background notes that ship with the app: what each one applies to, where it comes from and what evidence to collect.</p></div>
+            <div class="actions"><label class="select-inline">Topic <select id="ref-select"></select></label></div></div>
+          <div class="ref-layout">
+            <nav class="card ref-list" id="ref-list" aria-label="Reference topics"></nav>
+            <article class="card article" id="reference-body"></article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <aside class="assistant" id="assistant" aria-label="Claude assistant" hidden>
+      <div class="assistant-head">
+        <div class="seg" role="tablist" aria-label="Assistant view">
+          <button class="seg-btn" type="button" role="tab" id="assistant-reader-tab" aria-selected="true">Reader</button>
+          <button class="seg-btn" type="button" role="tab" id="assistant-terminal-tab" aria-selected="false">Terminal</button>
+        </div>
+        <div class="actions">
+          <button class="button small" id="terminal-start">Launch CLI</button>
+          <button class="button quiet small" id="terminal-stop" hidden>End</button>
+        </div>
+      </div>
+      <div class="reader" id="reader">
+        <div class="reader-tools">
+          <span class="fine" id="reader-source">Full reviews from “Review with Claude” and answers from the CLI appear here as formatted text.</span>
+          <button class="button quiet small" type="button" id="reader-copy">Copy text</button>
+        </div>
+        <div class="reader-body" id="reader-body"><p class="muted">No Claude output yet.</p></div>
+      </div>
+      <div class="terminal-frame" id="terminal-frame" hidden>
+        <div class="terminal-empty" id="terminal-empty">
+          <h2>Claude Code CLI</h2>
+          <p>Launch your installed Claude Code CLI to query recorded evidence and references through read-only MCP tools.</p>
+          <p class="fine">The CLI uses your existing login. Questions and evidence retrieved by Claude are sent to its configured service.</p>
+        </div>
+        <div id="terminal" aria-label="Claude Code terminal" hidden></div>
+      </div>
+      <div class="assistant-footer"><span class="status-dot"></span><span id="terminal-status">CLI stopped · capture runs independently</span></div>
+    </aside>
+  </div>
+  </div>
+
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <form id="connect-form">
+      <div class="dialog-head"><h2 id="connect-title">Set up session</h2><button class="button quiet" type="button" data-close aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="full">Connection<select name="mode" id="connection-mode"><option value="guided">Bluetooth · find and pair an ELM327</option><option value="serial">USB or serial ELM327</option><option value="external">Notes only · measurements from other instruments</option><option value="bluetooth">Advanced · enter a known Bluetooth address</option></select></label>
+        <label class="full">Vehicle profile<select name="profile" id="vehicle-select"></select></label>
+        <section class="full adapter-finder" id="bluetooth-finder" aria-label="Bluetooth setup" hidden>
+          <div class="adapter-heading">
+            <div><h3>Find your ELM327</h3><p id="bluetooth-message" role="status">Plug it in and check the power light.</p></div>
+            <button type="button" class="button primary" id="find-bluetooth">Find adapters</button>
+          </div>
+          <label id="bluetooth-device-field" hidden>Bluetooth device<select name="device" id="bluetooth-device"></select></label>
+          <p class="fine" id="bluetooth-device-note"></p>
+          <label class="check-label" id="show-other-field" hidden><input type="checkbox" id="show-other-devices"> Show other named devices</label>
+          <div class="pairing-prompt" id="pairing-prompt" hidden>
+            <p id="pairing-message"></p>
+            <div class="actions">
+              <label class="sr-only" for="pairing-code">Adapter PIN or passkey</label>
+              <input id="pairing-code" type="password" maxlength="16" autocomplete="off" placeholder="Adapter PIN">
+              <button id="answer-pairing" class="button primary" type="button">Continue pairing</button>
+            </div>
+          </div>
+        </section>
+        <label class="full" id="address-field"><span id="address-label">Paired Bluetooth MAC</span><input name="address" autocomplete="off"></label>
+        <label class="full" id="serial-field" hidden>Detected USB or serial port<select name="serial" id="serial-device"></select></label>
+        <label id="baud-field">Baud<select name="baud"><option>38400</option><option>115200</option><option>9600</option><option>19200</option><option>57600</option></select></label>
+        <div id="serial-refresh" hidden><button class="button" id="refresh-serial" type="button">Refresh USB ports</button></div>
+        <label id="channel-field" hidden>RFCOMM channel<input type="number" name="channel" min="1" max="30" value="2"></label>
+        <p id="connection-hint" class="full fine" role="status"></p>
+        <details class="full session-options">
+          <summary>Recording options</summary>
+          <div class="form-grid">
+            <label class="full">Record into<select name="resume" id="resume-select"><option value="">New session</option></select></label>
+            <label id="scope-field">Polling scope<select name="scope"><option value="core">Core · faster</option><option value="wide">Wide · more channels</option></select></label>
+            <label class="full">Session label<input name="name" maxlength="100" placeholder="e.g. Cold start"></label>
+          </div>
+        </details>
+      </div>
+      <div class="dialog-actions"><button class="button primary" id="connect-submit" type="submit">Start read-only capture</button><button class="button" type="button" id="fix-connection-dialog">Fix connection with Claude</button></div>
+    </form>
+  </dialog>
+  <dialog id="note-dialog">
+    <form id="note-form">
+      <div class="dialog-head"><h2>Mark an observation</h2><button class="button quiet" type="button" data-close aria-label="Close">×</button></div>
+      <label>Event<select name="label" id="note-label"></select></label>
+      <label>Observation<textarea name="text" maxlength="2500" rows="4" placeholder="Conditions, symptoms or measured values"></textarea></label>
+      <div class="dialog-actions"><button class="button primary" type="submit">Add timestamped event</button></div>
+    </form>
+  </dialog>
+  <dialog id="segment-dialog">
+    <form id="segment-form">
+      <div class="dialog-head"><h2>Start a new segment</h2><button class="button quiet" type="button" data-close aria-label="Close">×</button></div>
+      <label>Condition or ignition milestone<input name="name" maxlength="100" value="After ignition restart" required></label>
+      <p class="fine" id="segment-hint">This marks the time in the same capture and requests a new diagnostic snapshot. It does not change vehicle state.</p>
+      <div class="dialog-actions"><button class="button primary" type="submit">Mark segment</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

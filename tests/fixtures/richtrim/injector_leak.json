@@ -1,0 +1,64 @@
+{
+ "note": "Synthetic TEST fixture shaped like a generic direct-injection gasoline engine. Not real car data. Never shipped.",
+ "idle": {
+  "rpm": 780,
+  "speed": 0,
+  "stft": -25.0,
+  "ltft": -13.0,
+  "lambda": 0.99,
+  "map": 33,
+  "maf": 2.9,
+  "rail": 5.1,
+  "purge": 20,
+  "load": 24
+ },
+ "hold2500": {
+  "rpm": 2500,
+  "speed": 0,
+  "stft": -25.0,
+  "ltft": -13.0,
+  "lambda": 0.99,
+  "map": 38,
+  "maf": 9.5,
+  "rail": 5.6,
+  "purge": 25,
+  "load": 30
+ },
+ "cruise": {
+  "rpm": 1900,
+  "speed": 70,
+  "stft": -25.0,
+  "ltft": -13.0,
+  "lambda": 0.99,
+  "map": 45,
+  "maf": 12.0,
+  "rail": 6.1,
+  "purge": 30,
+  "load": 35
+ },
+ "coolant": 88,
+ "oil_temp": 92,
+ "crankcase_effect_stft": 0.0,
+ "purge_effect_stft": 0.0,
+ "decay": {
+  "tau_s": 12.0,
+  "floor_mpa": 0.5
+ },
+ "cold": {
+  "start_coolant": 18,
+  "ramp_s": 150,
+  "stft_early": -22.0,
+  "stft_warm": -25.0,
+  "ltft": -13.0
+ },
+ "misfire": {
+  "A2": 0,
+  "A3": 14,
+  "A4": 0,
+  "A5": 0
+ },
+ "misfire_rise_per_10s": {
+  "A3": 2
+ },
+ "name": "injector_leak"
+}
